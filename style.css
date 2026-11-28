@@ -1,0 +1,142 @@
+/* ===== Tokens: ECG paper, ink, signal red, scrub blue, monitor green ===== */
+:root{
+  --paper:#FCF3F1; --ink:#16212B; --red:#D7263D; --scrub:#2A5A8C;
+  --mon:#08100D; --phos:#5CF28F; --muted:#4b5864;
+  --grid-minor:rgba(215,38,61,.10); --grid-major:rgba(215,38,61,.22);
+  --head:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'Instrument Sans',system-ui,sans-serif;
+  --bn:'Anek Bangla','Noto Sans Bengali',sans-serif;
+  --mono:'Share Tech Mono',ui-monospace,monospace;
+  --hand:'Caveat',cursive;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);font:400 1.05rem/1.65 var(--body);
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),
+    linear-gradient(var(--grid-minor) 1px,transparent 1px),linear-gradient(90deg,var(--grid-minor) 1px,transparent 1px);
+  background-size:60px 60px,60px 60px,12px 12px,12px 12px;
+}
+body.locked{overflow:hidden}
+h1,h2,h3,p,dl,dd,ol{margin:0}
+h2,h3{font-family:var(--head);line-height:1.1}
+.bn{font-family:var(--bn);font-weight:800}
+.bn-inline{font-weight:700;color:var(--red)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.5rem}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+[hidden]{display:none!important}
+
+/* ===== Buttons ===== */
+.btn{
+  display:inline-block;font:600 1rem var(--body);cursor:pointer;text-decoration:none;
+  background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:4px;padding:.85rem 1.4rem;
+  transition:background .2s,color .2s,transform .2s;
+}
+.btn:hover{background:var(--red);border-color:var(--red)}
+.btn:active{transform:translateY(1px)}
+.btn.mon{background:var(--phos);color:var(--mon);border-color:var(--phos);font-family:var(--mono);letter-spacing:.04em}
+.btn.mon:hover{background:#fff;border-color:#fff}
+.btn.mon.ghost{background:transparent;color:var(--phos)}
+.btn.mon.ghost:hover{background:rgba(92,242,143,.14);border-color:var(--phos);color:var(--phos)}
+
+/* ===== Boot monitor ===== */
+.boot{position:fixed;inset:0;z-index:100;background:var(--mon);display:grid;place-items:center;transition:opacity 1s,visibility 1s}
+.boot.gone{opacity:0;visibility:hidden}
+.screen{width:min(94vw,860px);padding:1.2rem;color:var(--phos);font-family:var(--mono);text-align:left;position:relative}
+.vitals{display:flex;gap:2rem;font-size:1.2rem;opacity:.9}
+.vitals b{font-size:2.2rem;font-weight:400}
+#bootEcg{width:100%;height:240px;display:block;margin:1rem 0}
+.boot-title{
+  position:absolute;left:0;right:0;top:52%;text-align:center;margin:0;font-size:clamp(4rem,16vw,8rem);line-height:1;
+  color:#fff;opacity:0;transition:opacity 1.6s;text-shadow:0 0 30px rgba(92,242,143,.5)
+}
+.boot-title.show{opacity:1}
+.boot-hint{font-size:1.1rem;margin-bottom:1.2rem;min-height:1.6em}
+
+/* ===== Topbar ===== */
+.topbar{
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:1rem;background:var(--mon);color:var(--phos);
+  padding:.2rem 1rem;font-family:var(--mono)
+}
+.tb-name{font-size:1.3rem;color:#fff;font-weight:800}
+.topbar canvas{flex:1;min-width:0;height:48px;display:block}
+.tb-hr b{font-weight:400;font-size:1.3rem}
+.sound{font:inherit;font-size:.85rem;background:none;color:var(--phos);border:1px solid var(--phos);border-radius:3px;padding:.3rem .6rem;cursor:pointer}
+.sound[aria-pressed="false"]{opacity:.55}
+
+/* ===== Hero (asymmetric, left aligned) ===== */
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:3rem;align-items:center;padding-top:4.5rem;padding-bottom:5rem}
+.hero-title{font-size:clamp(5rem,15vw,11rem);line-height:1.05;color:var(--ink)}
+.hero-line{font:600 clamp(1.5rem,3.4vw,2.3rem)/1.2 var(--head);margin:.8rem 0 1.4rem;max-width:20ch}
+.hero-for{max-width:46ch;color:var(--muted);margin-bottom:1.4rem}
+.hero-for strong{color:var(--ink)}
+.hero-when{font:800 1.6rem/1.2 var(--head);color:var(--red);margin-bottom:1.8rem}
+
+/* Surgical lamp: the আবর্তন motif */
+.lamp-wrap{display:flex;flex-direction:column;align-items:center;gap:1.2rem}
+.lamp{
+  position:relative;width:min(70vw,300px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,#2a3642 0 62%,#16212B 63%);border:6px solid #3b4a58;
+  box-shadow:0 0 0 10px rgba(22,33,43,.08),0 0 90px 20px rgba(255,236,170,.65);
+  animation:turn 48s linear infinite;
+}
+.lamp i{
+  position:absolute;left:50%;top:50%;width:19%;aspect-ratio:1;margin:-9.5%;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#fffdf0,#ffe8a0 60%,#e8c25a);box-shadow:0 0 18px 4px rgba(255,232,150,.9);
+  transform:rotate(var(--a)) translateY(-36%);
+}
+.lamp b{position:absolute;left:50%;top:50%;width:24%;aspect-ratio:1;margin:-12%;border-radius:50%;background:#fff;box-shadow:0 0 24px 8px rgba(255,255,255,.9)}
+@keyframes turn{to{transform:rotate(360deg)}}
+.lamp-note{font:italic 500 1rem var(--body);color:var(--muted);text-align:center}
+
+/* ===== Note from the 2nd Year (Bengali) ===== */
+.note{padding-top:2rem;padding-bottom:6rem;max-width:860px;margin-left:max(1.5rem,calc((100vw - 1100px)/2));border-top:3px solid var(--ink);padding-top:3rem}
+.note p{font:400 clamp(1.25rem,2.6vw,1.6rem)/2 var(--bn);margin-bottom:1.6rem;max-width:34em}
+.note .note-end{font-weight:700;margin-bottom:0}
+.note .note-end span{font-weight:800;color:var(--red);font-size:1.25em}
+
+/* ===== Rx ===== */
+.rx-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:start;padding-top:6rem;padding-bottom:6rem}
+.rx{background:#fff;border:2px solid var(--ink);padding:2rem;box-shadow:10px 10px 0 var(--ink)}
+.rx-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;border-bottom:2px solid var(--ink);padding-bottom:1rem}
+.rx-sym{font:800 4rem/1 var(--head);color:var(--red)}
+.rx-from{text-align:right;font-size:.95rem;color:var(--muted)}
+.rx ol{list-style:none;padding:0;margin:1rem 0}
+.rx li{padding:.9rem 0;border-bottom:1px dashed rgba(22,33,43,.35)}
+.rx li strong{display:block;font:600 1.2rem var(--head)}
+.rx li em{display:block;font:700 1.45rem/1.2 var(--hand);color:var(--scrub);font-style:normal}
+.rx-sign{font:700 1.4rem var(--hand);margin-top:1rem;color:var(--ink)}
+.rx-aside h2{font-size:clamp(2rem,4.2vw,3rem);margin-bottom:1rem}
+.rx-aside p{max-width:38ch;color:var(--muted)}
+
+/* ===== Board ===== */
+.board{background:var(--mon);color:#fff;padding:5rem 0;font-family:var(--mono)}
+.board h2{font:800 clamp(2rem,4.5vw,3rem) var(--head);margin-bottom:2rem}
+.list div{display:grid;grid-template-columns:7rem 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px dashed rgba(92,242,143,.4);font-size:1.15rem}
+.list dt{color:var(--phos)}
+.cd-label{color:var(--phos);margin:2.5rem 0 .4rem}
+.countdown{display:flex;gap:clamp(1rem,4vw,3rem);margin-bottom:2.5rem}
+.countdown b{display:block;font:400 clamp(2.8rem,9vw,5.5rem)/1 var(--mono);color:var(--phos);text-shadow:0 0 18px rgba(92,242,143,.6)}
+.countdown small{color:#b8c7bf}
+.actions{display:flex;flex-wrap:wrap;gap:1rem}
+
+/* ===== Closing ===== */
+.closing{padding-top:5rem;padding-bottom:6rem;max-width:860px;margin-left:max(1.5rem,calc((100vw - 1100px)/2))}
+#endEcg{width:100%;height:90px;display:block;margin-bottom:2rem}
+.quote{font:600 clamp(1.8rem,4.6vw,3rem)/1.2 var(--head);max-width:22ch}
+.cycle{font:700 1.5rem var(--hand);color:var(--red);margin:1.2rem 0}
+.from{margin-bottom:2rem;color:var(--muted)}
+
+/* ===== Responsive ===== */
+@media (max-width:780px){
+  .hero,.rx-wrap{grid-template-columns:1fr;gap:2.5rem}
+  .lamp-wrap{order:-1}
+  .tb-hr{display:none}
+  .list div{grid-template-columns:5rem 1fr}
+  .rx{box-shadow:6px 6px 0 var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
